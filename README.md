@@ -111,7 +111,7 @@ The hook is opt-in on purpose: installing the plugin gives you the command, not 
 
     18:23:09  falllinespecialty.product.mutu  ‹ Confirmed against the real bucket: an empty prefix reaches 728 keys…
     18:23:22  falllinespecialty.product.mutu  › Do the UX work before I register
-    18:23:41  gener8v.claude-skills           ‹ [Bash]
+    18:23:41  gener8v.claude-skills.macos     ‹ [Bash]
 
 It backfills the last 25 messages in timestamp order so a quiet moment does not look like a broken pipe, then follows live. It reads the transcript files Claude Code already writes, so it needs no permissions and adds nothing to a session. It is read-only: a feed shows you what happened, it cannot answer a prompt for you.
 
@@ -154,12 +154,28 @@ The script also works on its own: `skills/tile/tile.js Terminal --dry-run`. Exit
 ## Installation
 
 ```bash
-claude plugin marketplace add gener8v/gener8v.claude-skills
-claude plugin install macos@gener8v-claude-skills
+claude plugin marketplace add gener8v/gener8v.claude-skills.macos
+claude plugin install macos@gener8v-macos
 ```
 
 Restart Claude Code after installing or updating — skills load at session start. For development, load the checkout directly:
 
 ```bash
-claude --plugin-dir /path/to/gener8v.claude-skills/plugins/macos
+claude --plugin-dir /path/to/gener8v.claude-skills.macos
 ```
+
+### Moving from `macos@gener8v-claude-skills`
+
+Up to 0.5.0 this plugin shipped inside the [gener8v pipeline marketplace](https://github.com/gener8v/gener8v.claude-skills). It lives here now, and the pipeline marketplace no longer lists it. The commands stay the same, and so do saved layouts and the `watch` hook, because both live outside the plugin cache. To switch:
+
+```bash
+claude plugin uninstall macos@gener8v-claude-skills
+claude plugin marketplace add gener8v/gener8v.claude-skills.macos
+claude plugin install macos@gener8v-macos
+```
+
+The history up to 0.5.0 came over from that repository. The `(#13)`–`(#20)` references in those commit messages are pull requests in [gener8v/gener8v.claude-skills](https://github.com/gener8v/gener8v.claude-skills/pulls?q=is%3Apr+macos), not in this repository.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
